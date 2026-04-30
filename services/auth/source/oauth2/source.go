@@ -28,7 +28,8 @@ type Source struct {
 	GroupTeamMap          string
 	GroupTeamMapRemoval   bool
 	RestrictedGroup       string
-	SkipLocalTwoFA        bool `json:",omitempty"`
+	SkipLocalTwoFA        bool   `json:",omitempty"`
+	AuthPrompt            string `json:",omitempty"` // bb-forgejo-fork: OIDC `prompt` param appended to the auth URL (e.g. `select_account`, `login`). Empty = no prompt sent (upstream behavior).
 
 	// reference to the authSource
 	authSource *auth.Source

@@ -23,6 +23,13 @@ func (source *Source) Callout(request *http.Request, response http.ResponseWrite
 			"code_challenge":        []string{codeChallengeS256},
 		}.Encode()
 	}
+	// bb-forgejo-fork: inject the OIDC `prompt` parameter when configured on
+	// the source. goth's openidConnect provider has no built-in way to set this,
+	// so we append it to the URL after gothic.GetAuthURL the same way the PKCE
+	// challenge above does. Empty AuthPrompt = upstream behavior (no param).
+	if source.AuthPrompt != "" {
+		querySuffix += "&" + url.Values{"prompt": []string{source.AuthPrompt}}.Encode()
+	}
 
 	// don't use the default gothic begin handler to prevent issues when some error occurs
 	// normally the gothic library will write some custom stuff to the response instead of our own nice error page

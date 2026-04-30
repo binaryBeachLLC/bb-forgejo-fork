@@ -119,6 +119,11 @@ var (
 			Name:  "group-team-map-removal",
 			Usage: "Activate automatic team membership removal depending on groups",
 		},
+		&cli.StringFlag{
+			Name:  "auth-prompt",
+			Value: "",
+			Usage: "OIDC `prompt` parameter to append to the authorization request (e.g. 'select_account', 'login'). Empty = upstream default (no prompt sent). bb-forgejo-fork extension.",
+		},
 	}
 
 	microcmdAuthAddOauth = &cli.Command{
@@ -165,6 +170,7 @@ func parseOAuth2Config(c *cli.Context) *oauth2.Source {
 		RestrictedGroup:               c.String("restricted-group"),
 		GroupTeamMap:                  c.String("group-team-map"),
 		GroupTeamMapRemoval:           c.Bool("group-team-map-removal"),
+		AuthPrompt:                    c.String("auth-prompt"),
 	}
 }
 
@@ -260,6 +266,9 @@ func runUpdateOauth(c *cli.Context) error {
 	}
 	if c.IsSet("group-team-map-removal") {
 		oAuth2Config.GroupTeamMapRemoval = c.Bool("group-team-map-removal")
+	}
+	if c.IsSet("auth-prompt") {
+		oAuth2Config.AuthPrompt = c.String("auth-prompt")
 	}
 
 	// update custom URL mapping
